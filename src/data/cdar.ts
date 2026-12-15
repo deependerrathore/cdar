@@ -184,7 +184,7 @@ export const RULES: Rule[] = [
   { id: 'BR-FR-CDV-04/MDG-4', level: 'error', text: 'ram:IssueDateTime (date d’émission) obligatoire dans rsm:ExchangedDocument.' },
   { id: 'BR-FR-CDV-05/MDG-9', level: 'error', text: 'ram:SenderTradeParty obligatoire dans rsm:ExchangedDocument.' },
   { id: 'BR-FR-CDV-06/MDT-21', level: 'error', text: 'ram:RoleCode obligatoire dans ram:SenderTradeParty.' },
-  { id: 'BR-FR-CDV-07/MDT-38', level: 'error', text: 'MDT-77=23 → ram:GlobalID obligatoire dans ram:IssuerTradeParty; MDT-77=305 → interdits.' },
+  { id: 'BR-FR-CDV-07/MDT-38', level: 'error', text: 'MDT-77=23 → ram:GlobalID obligatoire dans ram:IssuerTradeParty (autorisé aussi en 305, cf. échantillon PPF officiel).' },
   { id: 'BR-FR-CDV-08/MDT-73', level: 'error', text: 'Rôle destinataire (MDT-59) ≠ WK/DFH → ram:URIID obligatoire dans ram:URIUniversalCommunication.' },
   { id: 'BR-FR-CDV-09/MDT-77', level: 'error', text: 'MDT-77 obligatoire et égal à "23" ou "305".' },
   { id: 'BR-FR-CDV-10/MDT-87', level: 'error', text: 'ram:IssuerAssignedID (ID facture référencée) obligatoire.' },

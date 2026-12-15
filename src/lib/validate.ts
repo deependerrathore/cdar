@@ -122,7 +122,6 @@ export function validateCdar(xml: string): Finding[] {
 
     // MDT-38 presence per phase
     if (mdt77 === '23' && !issuerGid) err('BR-FR-CDV-07/MDT-38', `MDT-77=23 : ram:GlobalID (MDT-38) requis dans ram:IssuerTradeParty${tag}.`);
-    if (mdt77 === '305' && issuerGid) err('BR-FR-CDV-07/MDT-38', `MDT-77=305 : ram:GlobalID (MDT-38) interdit dans ram:IssuerTradeParty${tag}.`);
 
     // roles per phase
     if (mdt77 === '305' && senderRole && senderRole !== 'WK')
