@@ -1,0 +1,102 @@
+:root {
+  --bg: #ffffff;
+  --ink: #1a1d21;
+  --muted: #495059;
+  --hairline: #d8dce2;
+  --accent: #0f5bd7;
+  --error: #b3261e;
+  --warn: #8a5a00;
+  --ok: #1e6b3a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 15px/1.55 system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+main { max-width: 960px; margin: 0 auto; padding: 32px 24px 64px; }
+
+.nav {
+  display: flex; align-items: center; gap: 24px;
+  padding: 12px 24px; border-bottom: 1px solid var(--hairline);
+}
+.wordmark { font-weight: 600; font-size: 20px; color: var(--ink); text-decoration: none; }
+.nav nav { display: flex; gap: 16px; }
+.nav nav a { color: var(--muted); text-decoration: none; font-size: 13px; }
+.nav nav a:hover { color: var(--accent); }
+button.lang { margin-left: auto; padding: 4px 10px; font-size: 13px; }
+
+h1 { font-size: 28px; font-weight: 600; margin: 0 0 8px; }
+h2 { font-size: 20px; font-weight: 600; margin: 32px 0 12px; }
+h3 { font-size: 15px; font-weight: 600; margin: 24px 0 8px; }
+p.lede { color: var(--muted); margin: 0 0 24px; }
+
+a { color: var(--accent); }
+code, pre { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 13px; }
+pre {
+  background: var(--bg); border: 1px solid var(--hairline); padding: 16px;
+  overflow-x: auto; white-space: pre; line-height: 1.5;
+}
+
+label { display: block; font-size: 13px; font-weight: 600; margin: 12px 0 4px; }
+label .hint { font-weight: 400; color: var(--muted); }
+input, select, textarea {
+  width: 100%; padding: 8px; font: inherit; font-size: 13px;
+  border: 1px solid var(--hairline); border-radius: 6px; background: var(--bg); color: var(--ink);
+}
+textarea { font-family: ui-monospace, Consolas, monospace; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+button {
+  font: inherit; font-size: 13px; font-weight: 600; padding: 8px 16px;
+  border: 1px solid var(--hairline); border-radius: 6px; background: var(--bg); color: var(--ink);
+  cursor: pointer;
+}
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button:hover { border-color: var(--accent); }
+
+.row { display: flex; gap: 12px; flex-wrap: wrap; }
+.row > * { flex: 1 1 200px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
+@media (max-width: 700px) { .grid2 { grid-template-columns: 1fr; } }
+
+fieldset { border: 1px solid var(--hairline); margin: 16px 0; padding: 4px 16px 16px; }
+legend { font-size: 15px; font-weight: 600; color: var(--ink); padding: 0 8px; }
+
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th { text-align: left; font-weight: 600; border-bottom: 1px solid var(--hairline); padding: 8px 8px 8px 0; }
+td { border-bottom: 1px solid var(--hairline); padding: 8px 8px 8px 0; vertical-align: top; }
+td.mono, th.mono { font-family: ui-monospace, Consolas, monospace; }
+
+.badge { display: inline-block; font-size: 13px; font-weight: 600; padding: 0 8px; border: 1px solid; border-radius: 6px; }
+.badge.error { color: var(--error); border-color: var(--error); }
+.badge.warn { color: var(--warn); border-color: var(--warn); }
+.badge.ok { color: var(--ok); border-color: var(--ok); }
+
+.findings { list-style: none; margin: 16px 0; padding: 0; }
+.findings li { border-bottom: 1px solid var(--hairline); padding: 8px 0; }
+.findings .rule { font-family: ui-monospace, Consolas, monospace; font-size: 13px; font-weight: 600; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 24px; }
+.card { border: 1px solid var(--hairline); padding: 16px; }
+.card h3 { margin: 0 0 8px; }
+.card h3 a { color: var(--ink); text-decoration: none; }
+.card h3 a:hover { color: var(--accent); }
+.card p { margin: 0; color: var(--muted); font-size: 13px; }
+
+footer {
+  border-top: 1px solid var(--hairline); margin-top: 48px;
+  padding: 16px 24px; color: var(--muted); font-size: 13px;
+}
+
+.muted { color: var(--muted); }
+.mt0 { margin-top: 0; }
+.actions { display: flex; gap: 8px; margin: 12px 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
