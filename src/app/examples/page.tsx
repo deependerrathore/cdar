@@ -7,6 +7,7 @@ const SAMPLES = [
   { file: 'CDV-200-Deposee.xml', labelKey: 'ex.s1' },
   { file: 'CDV-200-Deposee-PPF.xml', labelKey: 'ex.s2' },
   { file: 'CDV-207-En_litige.xml', labelKey: 'ex.s3' },
+  { file: 'CDV-212-Encaissee.xml', labelKey: 'ex.s4' },
 ];
 
 export default function ExamplesPage() {

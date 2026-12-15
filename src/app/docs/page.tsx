@@ -66,6 +66,7 @@ export default function DocsPage() {
       <h2>{t('docs.lifecycle')}</h2>
       <p className="muted">{t('docs.cl06')}{MOTIF_REQUIRED_STATUSES.join(', ')}.</p>
       <p>{t('docs.conflict')}</p>
+      <p className="muted">{t('docs.dead')}</p>
       <table>
         <thead><tr><th>{t('docs.h-code')}</th><th>{t('docs.h-label')}</th><th>{t('docs.h-phase')}</th><th>{t('docs.h-note')}</th></tr></thead>
         <tbody>

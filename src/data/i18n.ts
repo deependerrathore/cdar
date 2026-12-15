@@ -38,6 +38,7 @@ const fr: Dict = {
   'docs.lifecycle': 'Cycle de vie — statuts (MDT-105)',
   'docs.cl06': 'CL-06 est une liste FERMÉE de 31 codes (200–214, 220, 221, 224–228, 250, 251, 300, 301, 400, 401, 500, 501, 601 — le message « 200…228 » du .sch est trompeur), gardée en warning pour permettre des ajouts bilatéraux. Statuts obligatoires vers le PPF : 200, 210, 212, 213. Un MOTIF est exigé pour : ',
   'docs.conflict': 'Conflit de libellés 206/208, verbatim dans la source : BR-FR-CDV-15 (ligne 435 du .sch) lit « 206 (Suspendue) pu 208 (Approuvée Partiellement) », tandis que les sous-règles CL-09 (lignes 732/741) disent l’inverse : CL-09_206 = « APPROUVÉE PARTIELLEMENT (206) », CL-09_208 = « SUSPENDUE (208) ». Les deux textes sont tout aussi spécifiques ; ce workbench suit CL-09 (tableau ci-dessous) et signale le conflit sans le trancher.',
+'docs.dead': 'Assert mort : la prohibition 305 de MDT-38 (sch l.311–317) contient `count(../ram:RecipientTradeParty/ram:RoleCode=\'DFH\') ge 0`, toujours vrai — la disjonction ne peut jamais échouer. C’est pourquoi l’échantillon PPF officiel (GlobalID en phase 305) passe le schematron ; le port ne reproduit pas cette branche.',
   'docs.h-code': 'Code', 'docs.h-label': 'Libellé', 'docs.h-phase': 'Phase', 'docs.h-note': 'Note',
   'docs.mdt88': 'Correspondance MDT-88 (UNTDID 1373)', 'docs.phase-t': 'Phase Transmission', 'docs.phase-p': 'Phase Traitement', 'docs.h-status': 'Statut',
   'docs.reasons': 'Motifs (MDT-113)', 'docs.reasons-global': 'Liste globale (52 codes)', 'docs.reasons-by': 'Sous-listes par statut', 'docs.b2g': '210 (B2G uniquement)', 'docs.statut': 'Statut ',
@@ -49,6 +50,7 @@ const fr: Dict = {
   'docs.rules': 'Règles BR-FR-CDV (43 asserts)', 'docs.h-rule': 'Règle', 'docs.h-level': 'Niveau', 'docs.h-req': 'Exigence',
   'ex.title': 'Exemples officiels', 'ex.lede': 'CDAR de XP Z12-012 Annexe B V1.5, tels quels (commentaires MDT d’origine).', 'ex.loading': '…',
   'ex.s1': 'CDV 200 Déposée (cas nominal UC1)', 'ex.s2': 'CDV 200 Déposée — variante pour le PPF (profil einvoicingF2)', 'ex.s3': 'CDV 207 En litige — avec MOTIF (MDG-37/43)',
+'ex.s4': 'CDV 212 Encaissée — bloc MEN (MDT-215/224)',
 };
 
 const en: Dict = {
@@ -88,6 +90,7 @@ const en: Dict = {
   'docs.cl06': 'CL-06 is a CLOSED list of 31 codes (200–214, 220, 221, 224–228, 250, 251, 300, 301, 400, 401, 500, 501, 601 — the « 200…228 » message in the .sch is misleading), kept as warning to allow bilateral additions. Mandatory statuses towards the PPF: 200, 210, 212, 213. A REASON is required for: ',
   'docs.conflict': '206/208 label conflict, verbatim in the source: BR-FR-CDV-15 (line 435 of the .sch) reads « 206 (Suspended) or 208 (Partially approved) », while the CL-09 sub-rules (lines 732/741) say the opposite: CL-09_206 = « PARTIALLY APPROVED (206) », CL-09_208 = « SUSPENDED (208) ». Both texts are equally specific; this workbench follows CL-09 (table below) and flags the conflict without resolving it.',
   'docs.h-code': 'Code', 'docs.h-label': 'Label', 'docs.h-phase': 'Phase', 'docs.h-note': 'Note',
+'docs.dead': 'Dead assert: the 305 prohibition of MDT-38 (sch l.311–317) contains `count(../ram:RecipientTradeParty/ram:RoleCode=\'DFH\') ge 0`, always true — the disjunction can never fail. That is why the official PPF sample (GlobalID at phase 305) passes the schematron; the port does not reproduce that branch.',
   'docs.mdt88': 'MDT-88 mapping (UNTDID 1373)', 'docs.phase-t': 'Transmission phase', 'docs.phase-p': 'Processing phase', 'docs.h-status': 'Status',
   'docs.reasons': 'Reasons (MDT-113)', 'docs.reasons-global': 'Global list (52 codes)', 'docs.reasons-by': 'Per-status sub-lists', 'docs.b2g': '210 (B2G only)', 'docs.statut': 'Status ',
   'docs.actions': 'Requested actions (MDT-121)', 'docs.h-meaning': 'Meaning',
@@ -98,6 +101,7 @@ const en: Dict = {
   'docs.rules': 'BR-FR-CDV rules (43 asserts)', 'docs.h-rule': 'Rule', 'docs.h-level': 'Level', 'docs.h-req': 'Requirement',
   'ex.title': 'Official examples', 'ex.lede': 'CDARs from XP Z12-012 Annex B V1.5, as-is (original MDT comments).', 'ex.loading': '…',
   'ex.s1': 'CDV 200 Filed (nominal case UC1)', 'ex.s2': 'CDV 200 Filed — PPF variant (einvoicingF2 profile)', 'ex.s3': 'CDV 207 In dispute — with REASON (MDG-37/43)',
+'ex.s4': 'CDV 212 Collected — MEN block (MDT-215/224)',
 };
 
 export const STR: Record<Lang, Dict> = { fr, en };

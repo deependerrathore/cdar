@@ -167,29 +167,33 @@ export function validateCdar(xml: string): Finding[] {
       warn('BR-FR-CDV-13/MDT-129-2', `MDT-129 sans schemeID=0002 (SIREN) : erreur sauf vendeur non assujetti TVA${tag}.`);
 
     // MOTIF required
-    const detail = kids(ref, 'SpecifiedDocumentStatus')[0] ?? null;
+    const details = kids(ref, 'SpecifiedDocumentStatus');
+    const detail = details[0] ?? null;
     const reasonCode = text(detail ? kids(detail, 'ReasonCode')[0] : null);
     if (MOTIF_REQUIRED_STATUSES.includes(status) && !reasonCode)
       err('BR-FR-CDV-15/MDT-113', `Statut ${status} : MOTIF (MDT-113) obligatoire${tag}.`);
 
-    if (detail) {
-      if (!text(kids(detail, 'SequenceNumeric')[0]))
-        err('BR-FR-CDV-16/MDT-124-2', `Détail de statut présent sans ram:SequenceNumeric (MDT-124-2)${tag}.`);
-      const action = text(kids(detail, 'RequestedActionCode')[0]);
+    // BR-FR-CDV-16 context is EVERY SpecifiedDocumentStatus node, not just the first
+    for (const [di, d] of details.entries()) {
+      const dtag = `${tag} (détail ${di + 1})`;
+      if (!text(kids(d, 'SequenceNumeric')[0]))
+        err('BR-FR-CDV-16/MDT-124-2', `Détail de statut présent sans ram:SequenceNumeric (MDT-124-2)${dtag}.`);
+      const action = text(kids(d, 'RequestedActionCode')[0]);
       if (action && !(ACTION_CODES as { code: string }[]).some(x => x.code === action))
-        err('BR-FR-CDV-CL-10/MDT-121', `MDT-121 "${action}" hors liste${tag}.`);
-      if (reasonCode) {
-        if (!REASON_CODES_GLOBAL.includes(reasonCode))
-          err('BR-FR-CDV-CL-09/MDT-113', `MDT-113 "${reasonCode}" hors liste globale${tag}.`);
+        err('BR-FR-CDV-CL-10/MDT-121', `MDT-121 "${action}" hors liste${dtag}.`);
+      const dReason = text(kids(d, 'ReasonCode')[0]);
+      if (dReason) {
+        if (!REASON_CODES_GLOBAL.includes(dReason))
+          err('BR-FR-CDV-CL-09/MDT-113', `MDT-113 "${dReason}" hors liste globale${dtag}.`);
         const perStatus = REASON_CODES_BY_STATUS[status];
-        if (perStatus && !perStatus.includes(reasonCode))
-          err('BR-FR-CDV-CL-09/MDT-113', `MDT-113 "${reasonCode}" non autorisé pour le statut ${status}${tag}.`);
+        if (perStatus && !perStatus.includes(dReason))
+          err('BR-FR-CDV-CL-09/MDT-113', `MDT-113 "${dReason}" non autorisé pour le statut ${status}${dtag}.`);
       }
       // MDG-43 characteristics
-      for (const ch of kids(detail, 'SpecifiedDocumentCharacteristic')) {
+      for (const ch of kids(d, 'SpecifiedDocumentCharacteristic')) {
         const t = text(kids(ch, 'TypeCode')[0]);
         if (t && !(DATA_TYPE_CODES as readonly string[]).includes(t))
-          err('BR-FR-CDV-CL-11/MDT-207', `MDT-207 "${t}" hors liste fermée${tag}.`);
+          err('BR-FR-CDV-CL-11/MDT-207', `MDT-207 "${t}" hors liste fermée${dtag}.`);
       }
     }
 
@@ -199,7 +203,7 @@ export function validateCdar(xml: string): Finding[] {
       const men = chars.filter(ch => text(kids(ch, 'TypeCode')[0]) === 'MEN');
       if (!men.length) err('BR-FR-CDV-14/MDT-207', `Statut 212 : au moins un bloc MDG-43 avec MDT-207=MEN attendu${tag}.`);
       for (const m of men) {
-        if (!text(kids(m, 'Amount')[0])) err('BR-FR-CDV-14/MDT-207', `Bloc MEN sans MDT-215 (montant)${tag}.`);
+        if (!text(kids(m, 'ValueAmount')[0])) err('BR-FR-CDV-14/MDT-207', `Bloc MEN sans MDT-215 (montant)${tag}.`);
         if (!text(kids(m, 'ValuePercent')[0])) err('BR-FR-CDV-14/MDT-207', `Bloc MEN sans MDT-224 (% TVA)${tag}.`);
       }
     }
