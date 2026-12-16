@@ -205,6 +205,12 @@ export function validateCdar(xml: string): Finding[] {
       for (const m of men) {
         if (!text(kids(m, 'ValueAmount')[0])) err('BR-FR-CDV-14/MDT-207', `Bloc MEN sans MDT-215 (montant)${tag}.`);
         if (!text(kids(m, 'ValuePercent')[0])) err('BR-FR-CDV-14/MDT-207', `Bloc MEN sans MDT-224 (% TVA)${tag}.`);
+        // BR-FR-CDV-20 : un bloc MEN exige aussi MDT-219 (date d'encaissement) et la devise MDT-216 sur MDT-215
+        if (!kids(m, 'ValueDateTime')[0])
+          err('BR-FR-CDV-20/MDT-219', `Bloc MEN sans MDT-219 (date d'encaissement)${tag}.`);
+        const amount215 = kids(m, 'ValueAmount')[0];
+        if (amount215 && !amount215.getAttribute('currencyID'))
+          err('BR-FR-CDV-20/MDT-216', `Bloc MEN : MDT-215 sans devise (MDT-216)${tag}.`);
       }
     }
   });

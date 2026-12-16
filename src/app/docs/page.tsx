@@ -46,7 +46,7 @@ export default function DocsPage() {
             ├─ ram:SequenceNumeric                       MDT-124-2
             └─ ram:SpecifiedDocumentCharacteristic ×n (MDG-43)
                 ID MDT-206 · TypeCode MDT-207 · Name MDT-211 ·
-                Location MDT-213 · ValuePercent MDT-224 · Amount MDT-215`}</pre>
+                Location MDT-213 · ValuePercent MDT-224 · ValueAmount MDT-215`}</pre>
 
       <h2>{t('docs.mdt')}</h2>
       <table>

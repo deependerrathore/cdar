@@ -169,7 +169,7 @@ export const MDT_FIELDS: { mdt: string; path: string; label: string; required: s
   { mdt: 'MDT-124-2', path: 'SpecifiedDocumentStatus/SequenceNumeric', label: 'Numéro incrémental de détail de statut', required: 'si MDG-37 présent' },
   { mdt: 'MDT-129', path: 'ReferenceReferencedDocument/IssuerTradeParty/GlobalID', label: 'Id émetteur document référencé (vendeur)', required: 'sauf statut 501' },
   { mdt: 'MDT-207', path: 'SpecifiedDocumentCharacteristic/TypeCode', label: 'Code du type de donnée', required: 'si MDG-43' },
-  { mdt: 'MDT-215', path: 'SpecifiedDocumentCharacteristic/Amount', label: 'Montant (ex. encaissé, net)', required: 'si MDT-207=MEN' },
+  { mdt: 'MDT-215', path: 'SpecifiedDocumentCharacteristic/ValueAmount', label: 'Montant (ex. encaissé, net)', required: 'si MDT-207=MEN' },
   { mdt: 'MDT-224', path: 'SpecifiedDocumentCharacteristic/ValuePercent', label: 'Pourcentage (ex. TVA)', required: 'si MDT-207=MEN' },
 ];
 

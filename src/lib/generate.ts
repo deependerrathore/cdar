@@ -32,8 +32,8 @@ export interface CdarInput {
   actionCode: string; // MDT-121
   actionLabel: string; // MDT-122
   sequence: string; // MDT-124-2
-  // MDG-43 characteristics (one row per entry)
-  characteristics: { id: string; typeCode: string; name: string; location: string; valuePercent: string; amount: string }[];
+  // MDG-43 characteristics (one row per entry); currency (MDT-216) defaults to EUR, date (MDT-219, AAAAMMJJ) optional
+  characteristics: { id: string; typeCode: string; name: string; location: string; valuePercent: string; amount: string; currency?: string; date?: string }[];
 }
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -142,7 +142,12 @@ export function generateCdar(i: CdarInput): string {
       if (ch.name) L.push(`          <ram:Name>${esc(ch.name)}</ram:Name>` + c('MDT-211', 'Nom de la donnée', ch.name));
       if (ch.location) L.push(`          <ram:Location>${esc(ch.location)}</ram:Location>` + c('MDT-213', 'Localisation dans le XML', ch.location));
       if (ch.valuePercent) L.push(`          <ram:ValuePercent>${esc(ch.valuePercent)}</ram:ValuePercent>` + c('MDT-224', 'Pourcentage', ch.valuePercent));
-      if (ch.amount) L.push(`          <ram:ValueAmount currencyID="EUR">${esc(ch.amount)}</ram:ValueAmount>` + c('MDT-215', 'Montant', ch.amount));
+      if (ch.amount) L.push(`          <ram:ValueAmount currencyID="${esc(ch.currency ?? 'EUR')}">${esc(ch.amount)}</ram:ValueAmount>` + c('MDT-215', 'Montant', ch.amount));
+      if (ch.date) {
+        L.push('          <ram:ValueDateTime>');
+        L.push(`            <udt:DateTimeString format="102">${esc(ch.date)}</udt:DateTimeString>` + c('MDT-219', 'Date-heure', ch.date));
+        L.push('          </ram:ValueDateTime>');
+      }
       L.push('        </ram:SpecifiedDocumentCharacteristic>');
     }
     L.push('      </ram:SpecifiedDocumentStatus>');
