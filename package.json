@@ -6,17 +6,23 @@
     "dev": "next dev -p 3007",
     "build": "next build",
     "start": "next start -p 3007",
-    "lint": "next lint"
+    "lint": "next lint",
+    "compile-schematron": "node scripts/compile-schematron.mjs",
+    "validate-smoke": "node scripts/validate-smoke.mjs"
   },
   "dependencies": {
     "next": "^15.5.29",
     "react": "19.0.0",
-    "react-dom": "19.0.0"
+    "react-dom": "19.0.0",
+    "saxon-js": "^2.7.0"
   },
   "devDependencies": {
     "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "typescript": "^5"
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.2",
+    "typescript": "^5",
+    "xslt3": "^2.7.0"
   }
 }

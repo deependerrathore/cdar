@@ -1,27 +1,34 @@
 'use client';
 
 import { useState } from 'react';
-import { validateCdar, type Finding } from '@/lib/validate';
+import { validateCdar, type Finding } from '@/lib/cdar-validate';
 import { useLang } from '@/components/lang';
 
 const SAMPLE = `<?xml version="1.0" encoding="UTF-8"?>
 <rsm:CrossDomainAcknowledgementAndResponse
  xmlns:rsm="urn:un:unece:uncefact:data:standard:CrossDomainAcknowledgementAndResponse:100"
  xmlns:ram="urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100"
- xmlns:udt="urn:un:unece:uncefact:data:standard:UnqualifiedDataType:100"
- xmlns:qdt="urn:un:unece:uncefact:data:standard:QualifiedDataType:100">
+ xmlns:udt="urn:un:unece:uncefact:data:standard:UnqualifiedDataType:100">
   <rsm:ExchangedDocumentContext>
     <ram:GuidelineSpecifiedDocumentContextParameter>
       <ram:ID>urn.cpro.gouv.fr:1p0:CDV:invoice</ram:ID>
     </ram:GuidelineSpecifiedDocumentContextParameter>
+    <ram:BusinessProcessSpecifiedDocumentContextParameter>
+      <ram:ID>B2C</ram:ID>
+    </ram:BusinessProcessSpecifiedDocumentContextParameter>
   </rsm:ExchangedDocumentContext>
   <rsm:ExchangedDocument>
     <ram:ID>F202500003_207_20250701161000#380_20250701</ram:ID>
     <ram:IssueDateTime><udt:DateTimeString format="204">20250701181500</udt:DateTimeString></ram:IssueDateTime>
     <ram:SenderTradeParty><ram:RoleCode>WK</ram:RoleCode></ram:SenderTradeParty>
+    <ram:IssuerTradeParty>
+      <ram:GlobalID schemeID="0002">100000009</ram:GlobalID>
+      <ram:RoleCode>SE</ram:RoleCode>
+    </ram:IssuerTradeParty>
     <ram:RecipientTradeParty>
       <ram:GlobalID schemeID="0002">100000009</ram:GlobalID>
       <ram:RoleCode>SE</ram:RoleCode>
+      <ram:URIUniversalCommunication><ram:URIID>dest@example.fr</ram:URIID></ram:URIUniversalCommunication>
     </ram:RecipientTradeParty>
   </rsm:ExchangedDocument>
   <rsm:AcknowledgementDocument>
@@ -29,6 +36,11 @@ const SAMPLE = `<?xml version="1.0" encoding="UTF-8"?>
     <ram:ReferenceReferencedDocument>
       <ram:IssuerAssignedID>F202500003</ram:IssuerAssignedID>
       <ram:ProcessConditionCode>207</ram:ProcessConditionCode>
+      <ram:FormattedIssueDateTime><udt:DateTimeString format="102">20250701</udt:DateTimeString></ram:FormattedIssueDateTime>
+      <ram:SpecifiedDocumentStatus>
+        <ram:SequenceNumeric>1</ram:SequenceNumeric>
+        <ram:ReasonCode>NON_CONFORME</ram:ReasonCode>
+      </ram:SpecifiedDocumentStatus>
     </ram:ReferenceReferencedDocument>
   </rsm:AcknowledgementDocument>
 </rsm:CrossDomainAcknowledgementAndResponse>`;
